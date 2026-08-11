@@ -1,0 +1,119 @@
+﻿@page "/cliente"
+@using AppProyecto.Services
+@inject ClienteService clienteService
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@inject AlertService alertService
+
+<div class="container mt-4">
+
+    <h2 class="text-primary mb-4">
+        👥 Listado de Clientes
+    </h2>
+
+    <div class="row align-items-end mb-4">
+
+        <div class="col-md-3">
+            <button class="btn btn-success w-100"
+                    @onclick="IrANuevo">
+                ➕ Nuevo Cliente
+            </button>
+        </div>
+
+    </div>
+
+    <BusquedaCliente OnBuscar="BuscarCliente"/>
+
+    <table class="table table-hover table-bordered align-middle">
+
+        <thead class="table-primary">
+
+            <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @foreach (var cliente in clientes)
+            {
+                <tr>
+
+                    <td>@cliente.Nombre</td>
+
+                    <td>@cliente.correo</td>
+
+                    <td>@cliente.Telefono</td>
+
+                    <td class="text-center">
+
+                        <button class="btn btn-warning btn-sm me-2"
+                                @onclick="() => IrAEditar(cliente.Id)">
+                            ✏ Editar
+                        </button>
+
+                        <button class="btn btn-danger btn-sm"
+                                @onclick="() => Eliminar(cliente.Id)">
+                            🗑 Eliminar
+                        </button>
+
+                    </td>
+
+                </tr>
+            }
+
+        </tbody>
+
+    </table>
+
+</div>
+
+@code {
+    private List<Cliente> clientes = new();
+
+    protected override void OnInitialized()
+    {
+        CargarClientes();
+    }
+
+    private void CargarClientes()
+    {
+        clientes = clienteService.ObtenerTodos();
+    }
+
+    private void IrANuevo()
+    {
+        Navigation.NavigateTo("/cliente/nuevo");
+    }
+
+    private void IrAEditar(int id)
+    {
+        Navigation.NavigateTo($"/cliente/editar/{id}");
+    }
+
+    private async Task Eliminar(int id)
+    {
+        bool confirmar = await alertService.ConfirmarAsync(
+            "¿Seguro que desea eliminar este cliente?",
+            "Confirmar eliminación");
+
+        if (!confirmar) return;
+
+        clienteService.Eliminar(id);  
+        CargarClientes();
+        alertService.MostrarExito("Cliente eliminado correctamente.");
+    }
+
+    private string cedulaBuscar = string.Empty;
+
+    private void BuscarCliente(string texto)
+    {
+        clientes = clienteService.Buscar(texto);
+    
+    } 
+
+}

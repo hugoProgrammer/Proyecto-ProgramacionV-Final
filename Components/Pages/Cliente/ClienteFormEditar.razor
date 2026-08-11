@@ -1,0 +1,66 @@
+﻿@page "/cliente/editar/{Id:int}"
+@using AppProyecto.Services
+@inject ClienteService clienteService
+@inject NavigationManager Navigation
+@inject AlertService alertService
+
+<h3>Editar Cliente</h3>
+
+<EditForm Model="cliente" OnValidSubmit="Guardar">
+    <DataAnnotationsValidator />
+
+    <div>
+        <label>Nombre</label>
+        <InputText @bind-Value="cliente.Nombre" />
+        <ValidationMessage For="() => cliente.Nombre" />
+    </div>
+
+    <div>
+        <label>Correo</label>
+        <InputText @bind-Value="cliente.correo" />
+        <ValidationMessage For="() => cliente.correo" />
+    </div>
+
+    <div>
+        <label>Teléfono</label>
+        <InputText @bind-Value="cliente.Telefono" />
+        <ValidationMessage For="() => cliente.Telefono" />
+    </div>
+
+    <div>
+        <label>Cédula</label>
+        <InputText @bind-Value="cliente.Cedula" />
+        <ValidationMessage For="() => cliente.Cedula" />
+    </div>      
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <button type="button" class="btn btn-secondary" @onclick="Volver">Volver</button>
+</EditForm>
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private Cliente cliente = new();
+
+    protected override void OnInitialized()
+    {
+        var existente = clienteService.ObtenerPorId(Id);
+        if (existente is not null)
+        {
+            cliente = existente;
+        }
+    }
+
+    private void Guardar()
+    {
+        clienteService.Actualizar(cliente);
+        alertService.MostrarExito("Cliente actualizado correctamente.");
+        Volver();
+    }
+
+    private void Volver()
+    {
+        Navigation.NavigateTo("/cliente");
+    }
+}

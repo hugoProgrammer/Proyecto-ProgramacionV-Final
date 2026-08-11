@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="../AppGestionClientes.Servicio/AppGestionClientes.Servicio.csproj" />
+  <Project Path="AppProyecto.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

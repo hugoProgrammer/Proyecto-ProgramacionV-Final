@@ -1,0 +1,66 @@
+﻿@implements IDisposable
+@using AppProyecto.Services
+@inject AlertService AlertService
+
+@if (alertaActual != null)
+{
+    <div class="alerta-overlay">
+        <div class="alerta-box alerta-@alertaActual.Tipo.ToString().ToLower()">
+            <h5>@alertaActual.Titulo</h5>
+            <p>@alertaActual.Mensaje</p>
+
+            @if (alertaActual.Tipo == TipoAlerta.Confirmacion)
+            {
+                <div class="alerta-botones">
+                    <button class="btn btn-secondary" @onclick="() => Responder(false)">Cancelar</button>
+                    <button class="btn btn-danger" @onclick="() => Responder(true)">Aceptar</button>
+                </div>
+            }
+            else
+            {
+                <div class="alerta-botones">
+                    <button class="btn btn-primary" @onclick="Cerrar">Aceptar</button>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@code {
+    private AlertaModel? alertaActual;
+
+    protected override void OnInitialized()
+    {
+        AlertService.OnMostrar += Mostrar;
+        AlertService.OnOcultar += Ocultar;
+    }
+
+    private void Mostrar(AlertaModel alerta)
+    {
+        alertaActual = alerta;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void Ocultar()
+    {
+        alertaActual = null;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void Responder(bool resultado)
+    {
+        AlertService.Responder(resultado);
+    }
+
+    private void Cerrar()
+    {
+        alertaActual = null;
+        AlertService.Cerrar();
+    }
+
+    public void Dispose()
+    {
+        AlertService.OnMostrar -= Mostrar;
+        AlertService.OnOcultar -= Ocultar;
+    }
+}

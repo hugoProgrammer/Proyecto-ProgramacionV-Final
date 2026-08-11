@@ -1,0 +1,45 @@
+.alerta-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.alerta-box {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    min-width: 280px;
+    max-width: 90%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border-top: 5px solid #6c757d;
+}
+
+.alerta-info {
+    border-top-color: #0d6efd;
+}
+
+.alerta-exito {
+    border-top-color: #198754;
+}
+
+.alerta-error {
+    border-top-color: #dc3545;
+}
+
+.alerta-confirmacion {
+    border-top-color: #fd7e14;
+}
+
+.alerta-botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
